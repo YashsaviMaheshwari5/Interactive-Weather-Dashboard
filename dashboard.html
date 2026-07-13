@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyline Weather</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <main class="container">
+        <header class="topbar">
+            <div class="brand"><span class="brand-mark">&#9788;</span>Skyline</div>
+            <p id="welcome"></p>
+        </header>
+        <section class="hero" aria-labelledby="page-title">
+            <p class="eyebrow">Live weather intelligence</p>
+            <h1 id="page-title">Weather that keeps you one step ahead.</h1>
+            <p class="hero-copy">Search any city for its current conditions and a clear five-day outlook.</p>
+            <div class="search-box">
+                <input type="text" id="city" placeholder="Search a city, e.g. Mumbai" aria-label="City name">
+                <button id="searchBtn">Search weather</button>
+            </div>
+        </section>
+        <section class="weather-card" aria-live="polite">
+            <div class="current-weather">
+                <p class="location-label">Current conditions</p>
+                <h3 id="cityName">Choose a city</h3>
+                <p id="temperature">--&deg;C</p>
+                <p id="weather">Your local forecast will appear here.</p>
+            </div>
+            <div class="weather-details">
+                <p id="humidity">Humidity: --</p>
+                <p id="wind">Wind speed: --</p>
+            </div>
+        </section>
+        <h2 class="forecast-heading">5-day forecast</h2>
+        <div id="forecast" aria-live="polite"></div>
+    </main>
+    <script src="dashboard.js"></script>
+</body>
+</html>
