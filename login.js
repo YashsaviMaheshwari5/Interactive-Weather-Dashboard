@@ -10,7 +10,11 @@ loginForm.addEventListener("submit", function (event) {
 
     errorMessage.textContent = "";
 
-    fetch("users.json")
+    const submitButton = loginForm.querySelector("button[type=submit]");
+    submitButton.disabled = true;
+    submitButton.textContent = "Signing in…";
+
+    fetch("users.json", { cache: "no-store" })
         .then(function (response) {
             if (!response.ok) {
                 throw new Error("Unable to load user data.");
@@ -34,6 +38,10 @@ loginForm.addEventListener("submit", function (event) {
         .catch(function (error) {
             console.error(error);
             errorMessage.textContent = "Unable to sign in. Please try again.";
+        })
+        .finally(function () {
+            submitButton.disabled = false;
+            submitButton.textContent = "Sign in";
         });
 
 });

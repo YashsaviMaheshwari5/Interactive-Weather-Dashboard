@@ -10,15 +10,25 @@
     <main class="container">
         <header class="topbar">
             <div class="brand"><span class="brand-mark">&#9788;</span>Skyline</div>
-            <p id="welcome"></p>
+            <div class="account-actions">
+                <p id="welcome"></p>
+                <button class="text-button" id="signOutBtn" type="button">Sign out</button>
+            </div>
         </header>
         <section class="hero" aria-labelledby="page-title">
             <p class="eyebrow">Live weather intelligence</p>
             <h1 id="page-title">Weather that keeps you one step ahead.</h1>
             <p class="hero-copy">Search any city for its current conditions and a clear five-day outlook.</p>
-            <div class="search-box">
-                <input type="text" id="city" placeholder="Search a city, e.g. Mumbai" aria-label="City name">
-                <button id="searchBtn">Search weather</button>
+            <div class="search-box" role="search">
+                <input type="search" id="city" placeholder="Search a city, e.g. Mumbai" aria-label="City name" autocomplete="off">
+                <button id="searchBtn" type="button">Search weather</button>
+            </div>
+            <div class="quick-actions">
+                <button class="secondary-button" id="locationBtn" type="button">Use my location</button>
+                <div class="unit-switch" role="group" aria-label="Temperature unit">
+                    <button class="unit-button is-active" id="celsiusBtn" type="button" aria-pressed="true">°C</button>
+                    <button class="unit-button" id="fahrenheitBtn" type="button" aria-pressed="false">°F</button>
+                </div>
             </div>
         </section>
         <section class="weather-card" aria-live="polite">
@@ -31,6 +41,7 @@
             <div class="weather-details">
                 <p id="humidity">Humidity: --</p>
                 <p id="wind">Wind speed: --</p>
+                <p id="updated">Last updated: --</p>
             </div>
         </section>
         <h2 class="forecast-heading">5-day forecast</h2>
